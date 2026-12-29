@@ -5,7 +5,7 @@ CONFIG_FILE="$1"
 if ! command -v golangci-lint 2>&1 /dev/null
 then
     echo "golangci-lint could not be found"
-    exit
+    exit 1
 fi
 
 ERRS=$(golangci-lint run --new-from-rev="$(git rev-parse HEAD)" "$CONFIG_FILE")
